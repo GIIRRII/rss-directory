@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta property="og:title" content="VSK Official Directory">
+    <meta property="og:description" content="Official social media links for all regional Vishwa Samvad Kendras.">
+    <meta property="og:type" content="website">
+    <title>Organization Directory</title>
+    <!-- Updated to Font Awesome 6.4.2 which supports X -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        h1 { text-align: center; color: #2c3e50; }
+        table { width: 100%; max-width: 900px; margin: 20px auto; border-collapse: collapse; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+        th, td { padding: 15px 20px; border-bottom: 1px solid #eee; }
+        th { background-color: #34495e; color: white; text-align: left; }
+        .region-col { font-weight: 600; color: #34495e; width: 40%; }
+        .icons-col { display: flex; gap: 18px; align-items: center; min-height: 30px; }
+        
+        /* Permanent Brand Colors */
+        .icon-link { font-size: 22px; transition: transform 0.2s; display: inline-block; text-decoration: none; }
+        .icon-link:hover { transform: scale(1.3); }
+        
+        .fb { color: #1877f2; }
+        .x-icon { color: #000000; }
+        .ig { color: #e1306c; }
+        .yt { color: #ff0000; }
+        .web { color: #27ae60; }
+    </style>
+</head>
+<body>
+
+    <h1>Rashtriya Swayamsevak Sangh Directory</h1>
+    <table id="data-table">
+        <thead>
+            <tr>
+                <th>Region</th>
+                <th>Social Links</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        const data = {
+            "Rashtriya Swayamsevak Sangh": [{"p": "x", "u": "https://x.com/RSSorg"}, {"p": "fb", "u": "https://www.facebook.com/RSSOrg/"}, {"p": "ig", "u": "https://www.instagram.com/rssorg_official/"}, {"p": "yt", "u": "https://www.youtube.com/RSSorg"}, {"p": "web", "u": "https://www.rss.org/"}],
+            "Indraprastha (Delhi)": [{"p": "x", "u": "https://x.com/ivskdelhi"}, {"p": "fb", "u": "https://www.facebook.com/ivskdelhi"}, {"p": "ig", "u": "https://www.instagram.com/ivskdelhi"}, {"p": "yt", "u": "https://www.youtube.com/@ivskdelhi"}, {"p": "web", "u": "https://www.ivskdelhi.in"}],
+            "Meerut": [{"p": "x", "u": "https://x.com/vskmeerut"}, {"p": "fb", "u": "https://www.facebook.com/vskmeerut"}, {"p": "yt", "u": "https://www.youtube.com/@vskmeerut"}],
+            "Mumbai": [{"p": "x", "u": "https://x.com/vskmumbai"}, {"p": "fb", "u": "https://www.facebook.com/VSKMum/"}, {"p": "yt", "u": "https://www.youtube.com/@vskmumbai"}, {"p": "web", "u": "https://www.vskmumbai.org"}],
+            "Kokan": [{"p": "x", "u": "https://x.com/vskkokan"}, {"p": "fb", "u": "https://www.facebook.com/VSKKokan/"}, {"p": "ig", "u": "https://www.instagram.com/vskkokan"}, {"p": "yt", "u": "https://www.youtube.com/user/vsamvad"}, {"p": "web", "u": "https://www.vskkokan.org"}],
+            "Bharat": [{"p": "x", "u": "https://x.com/vskbharat"}, {"p": "fb", "u": "https://www.facebook.com/VishwaSamvadKendraBharat"}, {"p": "ig", "u": "https://www.instagram.com/vskbharat"}, {"p": "yt", "u": "https://www.youtube.com/@VishwaSamvadKendraBharat"}, {"p": "web", "u": "https://www.vskbharat.com"}],
+            "Haryana": [{"p": "x", "u": "https://x.com/vskharyana"}, {"p": "fb", "u": "https://www.facebook.com/vskharyana"}, {"p": "yt", "u": "https://www.youtube.com/@vskharyana3951"}, {"p": "web", "u": "https://www.vskharyana.com"}],
+            "Punjab": [{"p": "x", "u": "https://x.com/vskpunjab"}, {"p": "fb", "u": "https://www.facebook.com/vskpunjab"}, {"p": "ig", "u": "https://www.instagram.com/vskpunjab"}],
+            "Jammu Kashmir": [{"p": "x", "u": "https://x.com/vskjammukashmir"}, {"p": "fb", "u": "https://www.facebook.com/vskjammukashmir"}, {"p": "ig", "u": "https://www.instagram.com/vskjammukashmir"}, {"p": "yt", "u": "https://www.youtube.com/@vskjammukashmir"}],
+            "Uttarakhand": [{"p": "x", "u": "https://x.com/vskuttarakhand"}, {"p": "fb", "u": "https://www.facebook.com/vskuttarakhand"}, {"p": "ig", "u": "https://www.instagram.com/vskuttarakhand"}],
+            "Braj": [{"p": "x", "u": "https://x.com/vskbraj"}, {"p": "fb", "u": "https://www.facebook.com/vskbraj"}, {"p": "ig", "u": "https://www.instagram.com/vskbraj"}, {"p": "web", "u": "https://vskbraj.org"}],
+            "Kanpur": [{"p": "x", "u": "https://x.com/vskkanpur"}, {"p": "fb", "u": "https://www.facebook.com/vskkanpur"}, {"p": "ig", "u": "https://www.instagram.com/vsk_kanpur/"}, {"p": "web", "u": "https://vskk2020.blogspot.com/"}],
+            "Awadh": [{"p": "x", "u": "https://x.com/vskawadh"}, {"p": "ig", "u": "https://www.instagram.com/vskawadh"}, {"p": "yt", "u": "https://www.youtube.com/@vskawadh"}],
+            "Kashi": [{"p": "x", "u": "https://x.com/vskkashiprant"}, {"p": "fb", "u": "https://www.facebook.com/vskkashiprant"}, {"p": "ig", "u": "https://www.instagram.com/vskkashiprant"}, {"p": "yt", "u": "https://www.youtube.com/@vskkashiprant"}, {"p": "web", "u": "https://vskkashi.blogspot.com/"}],
+            "Gorakhpur": [{"p": "x", "u": "https://x.com/vskgorakhpur"}, {"p": "fb", "u": "https://www.facebook.com/vskgorakhpur"}, {"p": "yt", "u": "https://www.youtube.com/@vskgorakhpur"}],
+            "Bhopal (Madhya Pradesh)": [{"p": "x", "u": "https://x.com/vsk_mp"}, {"p": "fb", "u": "https://www.facebook.com/VskMadhyaPradesh/"}, {"p": "ig", "u": "https://www.instagram.com/VskMadhyaPradesh"}, {"p": "yt", "u": "https://www.youtube.com/@vskbhopal"}, {"p": "web", "u": "https://www.samvad.in/"}],
+            "Malwa": [{"p": "x", "u": "https://x.com/vskmalwa"}, {"p": "fb", "u": "https://www.facebook.com/vskmalwa"}, {"p": "ig", "u": "https://www.instagram.com/vskmalwa"}, {"p": "yt", "u": "https://www.youtube.com/@vskmalwa"}, {"p": "web", "u": "https://vskmalwa.com/"}],
+            "Jabalpur": [{"p": "x", "u": "https://x.com/vskjabalpur"}, {"p": "fb", "u": "https://www.facebook.com/VskMahakoshalofficial/"}, {"p": "yt", "u": "https://www.youtube.com/@vskjabalpur"}, {"p": "web", "u": "https://www.vskjabalpur.org"}],
+            "Chhattisgarh": [{"p": "x", "u": "https://x.com/cg_vsk"}, {"p": "fb", "u": "https://www.facebook.com/vskchhattisgarh/"}, {"p": "ig", "u": "https://www.instagram.com/cg_vsk"}, {"p": "yt", "u": "https://www.youtube.com/@cgvsk"}, {"p": "web", "u": "https://vskchhattisgarh.com/"}],
+            "Chittod": [{"p": "x", "u": "https://x.com/ChittorVSK"}, {"p": "fb", "u": "https://www.facebook.com/ChittorVSK/"}, {"p": "ig", "u": "https://www.instagram.com/chittorvsk/"}, {"p": "yt", "u": "https://www.youtube.com/@ChittorVSK"}, {"p": "web", "u": "https://vskchittor.com/"}],
+            "Jaipur": [{"p": "x", "u": "https://x.com/vskjaipur"}, {"p": "fb", "u": "https://www.facebook.com/vskjaipurofficial/"}, {"p": "ig", "u": "https://www.instagram.com/vsk_jaipur/"}, {"p": "yt", "u": "https://www.youtube.com/@vskjaipur"}, {"p": "web", "u": "https://vskjaipur.com/"}],
+            "Jodhpur": [{"p": "x", "u": "https://x.com/vskjodhpur"}, {"p": "fb", "u": "https://www.facebook.com/RSSvskjodhpur/"}, {"p": "ig", "u": "https://www.instagram.com/vsk_jodhpur/"}, {"p": "yt", "u": "https://www.youtube.com/@vskjodhpur"}, {"p": "web", "u": "https://vskjodhpur.com/"}],
+            "Gujarat": [{"p": "x", "u": "https://x.com/vskgujarat"}, {"p": "fb", "u": "https://www.facebook.com/vskgujarat"}, {"p": "ig", "u": "https://www.instagram.com/vskgujarat"}, {"p": "yt", "u": "https://www.youtube.com/@vskgujarat"}, {"p": "web", "u": "https://vskgujarat.com/"}],
+            "Devgiri": [{"p": "x", "u": "https://x.com/vskdevgiri"}, {"p": "fb", "u": "https://www.facebook.com/vskdevgiri"}, {"p": "ig", "u": "https://www.instagram.com/vskdevgiri"}, {"p": "yt", "u": "https://www.youtube.com/@vskdevgiri"}, {"p": "web", "u": "https://vskdevgiri.com/"}],
+            "Pune": [{"p": "x", "u": "https://x.com/vskpune"}, {"p": "fb", "u": "https://www.facebook.com/VishwaSamwadKendraPune"}, {"p": "ig", "u": "https://www.instagram.com/vsk_pune"}, {"p": "yt", "u": "https://www.youtube.com/@vskpune"}, {"p": "web", "u": "https://www.vskpune.org"}],
+            "Nagpur": [{"p": "x", "u": "https://x.com/vsknagpur"}, {"p": "fb", "u": "https://www.facebook.com/vsknagpur"}, {"p": "ig", "u": "https://www.instagram.com/vsknagpur/"}, {"p": "web", "u": "https://vsknagpur.com/"}],
+            "Bihar": [{"p": "x", "u": "https://x.com/vskbihar"}, {"p": "fb", "u": "https://www.facebook.com/vskbihar/"}, {"p": "ig", "u": "https://www.instagram.com/vskbihar/"}, {"p": "yt", "u": "https://www.youtube.com/@vskbihar"}, {"p": "web", "u": "https://vskbihar.com/"}],
+            "Jharkhand": [{"p": "x", "u": "https://x.com/VSK4JHARKHAND"}, {"p": "fb", "u": "https://www.facebook.com/vsk4jharkhand"}, {"p": "ig", "u": "https://www.instagram.com/vsk4jharkhand"}, {"p": "yt", "u": "https://www.youtube.com/@vskjharkhand"}, {"p": "web", "u": "https://www.vskjharkhand.org"}],
+            "Dakshin Banga": [{"p": "x", "u": "https://x.com/Vskdakshinbang"}, {"p": "fb", "u": "https://www.facebook.com/vskdakshinbanga/"}, {"p": "ig", "u": "https://www.instagram.com/vskdakshinbanga/"}, {"p": "yt", "u": "https://www.youtube.com/@VSKDakshinbanga"}],
+            "Uttar Banga": [{"p": "fb", "u": "https://www.facebook.com/UttarbangaAahwan/"}, {"p": "ig", "u": "https://www.instagram.com/vskuttarbanga/"}, {"p": "yt", "u": "https://www.youtube.com/@vskuttarbanga/"}, {"p": "web", "u": "https://vskuttarbanga.com/"}],
+            "Assam": [{"p": "fb", "u": "https://www.facebook.com/VSKASSAM"}, {"p": "ig", "u": "https://www.instagram.com/VSKASSAM/"}, {"p": "yt", "u": "https://www.youtube.com/@vskassam"}, {"p": "web", "u": "https://www.vskassam.org/"}],
+            "Dakshin Assam": [{"p": "fb", "u": "https://www.facebook.com/VSKdakshinassam"}, {"p": "ig", "u": "https://www.instagram.com/vsk_dakshinassam/"}, {"p": "yt", "u": "https://www.youtube.com/@vskdakshinassam"}, {"p": "web", "u": "https://vsksilchar.org/home.php"}]
+        };
+
+        function getIconClass(platformKey) {
+            if (platformKey === 'x') return 'fa-brands fa-x-twitter x-icon';
+            if (platformKey === 'fb') return 'fa-brands fa-facebook fb';
+            if (platformKey === 'ig') return 'fa-brands fa-instagram ig';
+            if (platformKey === 'yt') return 'fa-brands fa-youtube yt';
+            return 'fa-solid fa-globe web';
+        }
+
+        const tbody = document.querySelector('#data-table tbody');
+        for (const region in data) {
+            const row = document.createElement('tr');
+            let iconsHtml = '<div class="icons-col">';
+            data[region].forEach(item => {
+                iconsHtml += `<a href="${item.u}" target="_blank" class="icon-link" title="${item.p}"><i class="${getIconClass(item.p)}"></i></a>`;
+            });
+            iconsHtml += '</div>';
+            row.innerHTML = `<td class="region-col">${region}</td><td>${iconsHtml}</td>`;
+            tbody.appendChild(row);
+        }
+    </script>
+</body>
+</html>
